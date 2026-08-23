@@ -53,6 +53,7 @@ export interface ProjectData {
   architectureDetails: string;
   metrics: { name: string; value: string }[];
   stack: string[];
+  repoUrl: string;
 }
 
 export const PROJECTS: ProjectData[] = [
@@ -60,7 +61,7 @@ export const PROJECTS: ProjectData[] = [
     id: 1,
     category: "SYNTHETIC MEDIA AI // TRANSFORMERS",
     catId: "synthetic",
-    title: "Synchronous Audio & Visual Synthetic Media Detection",
+    title: "Synchronous Audio & Visual Analysis for Synthetic Media Detection",
     description:
       "Real-time pipeline to identify AI-generated synthetic media and deepfakes in live video streams by cross-correlating synchronized audio and video temporal streams using multi-modal Transformer architectures.",
     architectureDetails:
@@ -77,6 +78,8 @@ export const PROJECTS: ProjectData[] = [
       "Audio/Video Processing",
       "PyTorch",
     ],
+    repoUrl:
+      "https://github.com/adhav0120/Synchronous-Audio-Visual-Analysis-for-the-Detection-of-Synthetic-Media-in-Real--Time-Conference",
   },
   {
     id: 2,
@@ -99,12 +102,13 @@ export const PROJECTS: ProjectData[] = [
       "TFLite / ONNX",
       "Cloud Inference APIs",
     ],
+    repoUrl: "https://github.com/adhav0120/LiveGuard",
   },
   {
     id: 3,
     category: "COMPUTER VISION CV // SPATIAL TELEMETRY",
     catId: "vision",
-    title: "AI Queue Monitoring & Queue-Jump Detection System",
+    title: "AI Queue Monitoring System with Queue Jump Detection",
     description:
       "Automated spatial-temporal computer vision system monitoring real-time queue wait times and automatically detecting queue-jumping anomalies using object tracking.",
     architectureDetails:
@@ -115,6 +119,8 @@ export const PROJECTS: ProjectData[] = [
       { name: "Anomaly Recall", value: "97.2%" },
     ],
     stack: ["Python", "Computer Vision", "Deep Learning", "OpenCV", "YOLOv8"],
+    repoUrl:
+      "https://github.com/adhav0120/AI-Queue-Monitoring-System-with-Queue-Jump-Detection",
   },
   {
     id: 4,
@@ -131,6 +137,7 @@ export const PROJECTS: ProjectData[] = [
       { name: "Responsive Score", value: "100%" },
     ],
     stack: ["HTML5", "CSS3", "JavaScript", "Responsive UI", "UX Optimization"],
+    repoUrl: "https://github.com/adhav0120",
   },
 ];
 
@@ -928,13 +935,27 @@ export default function Home() {
                     ))}
                   </div>
 
-                  <button
-                    onClick={() => setSelectedProject(p)}
-                    className="w-full py-3 rounded-xl bg-blue-500/15 text-blue-300 border border-blue-400/30 font-mono text-xs font-bold hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center gap-2 shadow-md"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    <span>Inspect Architecture Details</span>
-                  </button>
+                  <div className="flex gap-2 pt-1">
+                    <button
+                      onClick={() => setSelectedProject(p)}
+                      className="flex-1 py-3 rounded-xl bg-blue-500/15 text-blue-300 border border-blue-400/30 font-mono text-xs font-bold hover:bg-blue-600 hover:text-white transition-all flex items-center justify-center gap-2 shadow-md"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Inspect Architecture Details</span>
+                    </button>
+                    {p.repoUrl && (
+                      <a
+                        href={p.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3.5 py-3 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white border border-blue-400/30 font-mono text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-md group/btn"
+                        title="View GitHub Repository"
+                      >
+                        <GithubIcon className="w-4 h-4 text-blue-400 group-hover/btn:text-white transition-colors" />
+                        <span className="hidden sm:inline">Repo</span>
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
@@ -1329,7 +1350,7 @@ export default function Home() {
                 Close
               </button>
               <a
-                href="https://github.com/adhav0120"
+                href={selectedProject.repoUrl || "https://github.com/adhav0120"}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-500 flex items-center gap-2 border-t border-white/20 shadow-md"
